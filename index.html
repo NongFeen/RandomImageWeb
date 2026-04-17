@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Picture Roulette</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1></h1>
+      <!-- Slot Machine Section -->
+      <div class="slot-machine-container">
+        <div class="slot-machine">
+          <div class="slot-selector"></div>
+          <div id="slotTrack" class="slot-track">
+            <div id="imageStrip" class="image-strip"></div>
+          </div>
+        </div>
+        <div id="result" class="result"></div>
+        <div id="winnerDisplay" class="winner-display"></div>
+        <button id="spinBtn" onclick="spinRoulette()" class="spin-btn">
+          SPIN
+        </button>
+        <div class="winner-input-section">
+          <div class="form-group">
+            <label for="winnerName">Winner Name:</label>
+            <input type="text" id="winnerName" placeholder="Winner Name" />
+          </div>
+          <div class="form-group">
+            <label for="spinDuration">Spin Duration (seconds):</label>
+            <input
+              type="number"
+              id="spinDuration"
+              placeholder="7"
+              min="1"
+              max="30"
+              value="7"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="content">
+        <!-- Input Section -->
+        <div class="input-section">
+          <h2>Add Pictures</h2>
+          <div class="input-form">
+            <div class="form-group">
+              <label for="imageName">Picture Name:</label>
+              <input type="text" id="imageName" placeholder="e.g., Cat Photo" />
+            </div>
+            <div class="form-group">
+              <label for="imageUrl">Image URL:</label>
+              <input
+                type="text"
+                id="imageUrl"
+                placeholder="https://example.com/image.jpg"
+              />
+            </div>
+            <div class="form-group">
+              <label for="oddValue">Odds (weight):</label>
+              <input
+                type="number"
+                id="oddValue"
+                placeholder="1"
+                min="1"
+                value="1"
+              />
+            </div>
+            <button onclick="addImage()">Add Image</button>
+          </div>
+
+          <!-- Pictures List -->
+          <div class="pictures-list">
+            <h3>Added Pictures</h3>
+            <div id="imagesList"></div>
+          </div>
+        </div>
+
+        <!-- Winners Section -->
+        <div class="winners-section">
+          <h2>Winners Log</h2>
+          <div class="winners-controls">
+            <button onclick="clearWinners()" class="clear-btn">
+              Clear All
+            </button>
+            <button onclick="exportWinners()" class="export-btn">
+              Export CSV
+            </button>
+            <button onclick="downloadLogs()" class="logs-btn">
+              Download Logs
+            </button>
+          </div>
+          <div class="winners-list">
+            <h3>Winners History</h3>
+            <div id="winnersList" class="winners-items"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

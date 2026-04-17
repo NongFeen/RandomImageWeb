@@ -1,0 +1,13 @@
+{
+  "name": "slot-machine",
+  "version": "1.0.0",
+  "description": "Picture Roulette Slot Machine with Server Logging",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
